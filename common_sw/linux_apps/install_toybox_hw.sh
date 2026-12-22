@@ -2,6 +2,7 @@
 #
 # SPDX-FileCopyrightText: Copyright (C) 2024 Intel Corporation
 # SPDX-FileCopyrightText: Copyright (C) 2025 Altera Corporation
+# SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
 # SPDX-License-Identifier: MIT-0
 #
 
@@ -102,14 +103,23 @@ cp ../../../common_sw/devicetree_overlays/*.dtbo \
 #
 COPIED_UART_DTBO=0
 
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e013cs_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065a_modular_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065a_premium_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_modular_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_modular_es_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_premium_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_premium_es_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_arrow_axe5_eagle_es_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_macnica_sulfur_es_125_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_macnica_sulfur_es_25_vds" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e013cs" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065a_modular" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065a_premium" ] ||
-[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e013b0_premium_es" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_modular" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_modular_es" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_premium" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_premium_es" ] ||
-[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_modular_es" ] ||
-[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_altera_a5e065_modular" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_arrow_axe5_eagle_es" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_macnica_sulfur_es_125" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_macnica_sulfur_es_25" ] && {
@@ -118,8 +128,12 @@ COPIED_UART_DTBO=0
 	COPIED_UART_DTBO=1
 }
 
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_criticallink_mitysbc_es_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_terasic_de25nano_revb_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_terasic_de25std_revd_vds" ] ||
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_criticallink_mitysbc_es" ] ||
 [ "$(basename $(dirname $(dirname $(pwd))))" == "brd_terasic_de25nano_revb" ] ||
-[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_criticallink_mitysbc_es" ] && {
+[ "$(basename $(dirname $(dirname $(pwd))))" == "brd_terasic_de25std_revd" ] && {
 	cp "${DEST_DIR:?}/hw_uart0_drvr.dtbo" "${DEST_DIR:?}/hw_uart_drvr.dtbo" \
 		|| { echo "ERROR" ; exit 1 ; }
 	COPIED_UART_DTBO=1

@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: Copyright (C) 2024 Intel Corporation
  * SPDX-FileCopyrightText: Copyright (C) 2025 Altera Corporation
+ * SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
  * SPDX-License-Identifier: MIT-0
  */
 
@@ -279,6 +280,7 @@
 #define USERCODE_ALTERAMOD	(0x55555555)
 #define USERCODE_ALTERA013CS	(0x66666666)
 #define USERCODE_TERASICDE25NAN	(0x77777777)
+#define USERCODE_TERASICDE25STD	(0x88888888)
 
 #endif  /* __STANDALONE_COMMON_H__ */
 

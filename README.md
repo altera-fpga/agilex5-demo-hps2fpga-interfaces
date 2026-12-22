@@ -8,9 +8,9 @@
 - **title**: agilex5-demo-hps2fpga-interfaces
 - **source**: GitHub
 - **family**: Agilex 5
-- **quartus_version**: Version 26.3.0 Build 114 10/14/2026 SC Pro Edition
+- **quartus_version**: Version 26.3.1 Build 84 12/02/2026 SC Pro Edition
 - **devkit**: Agilex 5 FPGA E-Series 065B Premium Development Kit, and others
-- **device_part**: A5ED065AB32AE1V, A5ED013BM16AE4SCS, A5EB013BB23BE4SCS, A5ED0656BB32AE4S, A5ED065BB32AE4SR0, A5ED065BB32AE5SR0, A5ED065BB32AE6SR0
+- **device_part**: A5ED065AB32AE1V, A5ED013BM16AE4SCS, A5EB013BB23BE4SCS, A5ED013BB32AE4SCS, A5ED0656BB32AE4S, A5ED065BB32AE4SR0, A5ED065BB32AE5SR0, A5ED065BB32AE6SR0
 - **description**: Agilex 5 HPS-to-FPGA interfaces demos.
 - **rich_description**: This project is a demonstration and evaluation example that shows how users can implement and interact with the various hardware interfaces between the Hard Processing System (SoC) and FPGA fabric on the Agilex 5 FPGA device family.
 - **url**: https://github.com/altera-fpga/agilex5-demo-hps2fpga-interfaces
@@ -40,6 +40,7 @@ The project build instructions are documented [**here**](./documentation/17_buil
 | brd_macnica_sulfur_es_125 | **Company:** Macnica, Inc.<br>**Board Name:** Macnica Mpression Sulfur Kit / Type A<br>**OPN:** ALTSULFUR_A5ED065B_E5_ES0_typeA<br>**Comment:** ES device, A5ED065BB32AE5SR0 - 125MHz SDM_OSC_CLK |
 | brd_macnica_sulfur_es_25 | **Company:** Macnica, Inc.<br>**Board Name:** Macnica Mpression Sulfur Kit / Type A<br>**OPN:** ALTSULFUR_A5ED065B_E5_ES0_typeA<br>**Comment:** ES device, A5ED065BB32AE5SR0 - 25MHz SDM_OSC_CLK |
 | brd_terasic_de25nano_revb | **Company:** Terasic, Inc.<br>**Board Name:** DE25-Nano Development and Education Board<br>**OPN:** P0804<br>**Comment:** Production device, A5EB013BB23BE4SCS |
+| brd_terasic_de25std_revd | **Company:** Terasic, Inc.<br>**Board Name:** DE25-Standard Development and Education Board<br>**OPN:** P0781<br>**Comment:** Production device, A5ED013BB32AE4SCS |
 
 **Trademarks and disclaimers**\
 All trademarks are the property of their respective owners.\

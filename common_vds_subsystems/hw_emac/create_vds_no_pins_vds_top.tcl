@@ -1,0 +1,76 @@
+#
+# SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
+# SPDX-License-Identifier: MIT-0
+#
+load_package vds
+# project_new no_pins_top
+# 
+# Info: Current script was exported with Quartus Prime Pro Release 26.3.1 Build 84
+# 
+regexp {[\.0-9]+} $quartus(version) import_release
+if {$import_release != "26.3.1"} {
+	post_message -type error "Cannot import script exported from Quartus Prime Pro version \"26.3.1 Build 84\" into current release \"$import_release\".\n\tOpen, upgrade, and validate the original system in VDS to ensure design correctness."
+	return
+}
+proc get_current_hier {} {
+set current_hier [vds::get_current_hier]
+if {$current_hier == "|"} {
+	set current_hier ""
+}
+return $current_hier
+}
+
+vds::create_system no_pins_vds_top -force
+vds::create_cell -vlnv altera.com:ip:altera_s10_configuration_clock:19.1.7 config_clk_250m
+vds::create_cell -properties { parameters:outputType {Reset Interface}  } -vlnv altera.com:ip:intel_user_rst_clkgate:1.0.1 usermode_entry
+vds::create_cell emac -type system -ref emac
+vds::create_cell no_periph -type system -ref no_periph
+vds::create_cell no_pins_hps -type system -ref no_pins_hps
+vds::connect_interface_net -dest no_pins_hps|agilex_5_soc_emac0 -src emac|emac_loop_hps_emac_loop
+vds::connect_interface_net -dest no_pins_hps|agilex_5_soc_hps_gp -src emac|hps_gp_split_hps_gp
+vds::connect_interface_net -dest no_pins_hps|agilex_5_soc_fpga2hps -src no_periph|f2h_term_ace5lite_manager
+vds::assign_base_address -connection no_periph.f2h_term_ace5lite_manager/no_pins_hps.agilex_5_soc_fpga2hps 0x0000
+vds::connect_interface_net -dest no_pins_hps|agilex_5_soc_f2sdram -src no_periph|f2sdram_term_axi4_man
+vds::assign_base_address -connection no_periph.f2sdram_term_axi4_man/no_pins_hps.agilex_5_soc_f2sdram 0x0000
+vds::export_interface_pin no_pins_hps|emif_bank3a_hps_mem_0 emif_bank3a_hps_mem_0
+vds::export_interface_pin no_pins_hps|emif_bank3a_hps_mem_ck_0 emif_bank3a_hps_mem_ck_0
+vds::export_interface_pin no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0 fpga2hps_interrupt_irq0
+vds::export_interface_pin no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1 fpga2hps_interrupt_irq1
+vds::export_interface_pin no_pins_hps|agilex_5_soc_hps2fpga hps2fpga
+vds::export_interface_pin no_pins_hps|agilex_5_soc_hps_io hps_io
+vds::export_interface_pin no_pins_hps|agilex_5_soc_i2c0 i2c0
+vds::export_interface_pin no_pins_hps|agilex_5_soc_lwhps2fpga lwhps2fpga
+vds::export_interface_pin no_pins_hps|agilex_5_soc_spim0 spim0
+vds::export_interface_pin no_pins_hps|agilex_5_soc_uart1 uart1
+vds::connect_net -src config_clk_250m|clkout -dest no_pins_hps|agilex_5_soc_f2sdram_axi_clock
+vds::connect_net -src config_clk_250m|clkout -dest no_pins_hps|agilex_5_soc_fpga2hps_clock
+vds::connect_net -src config_clk_250m|clkout -dest no_periph|f2h_term_clock
+vds::connect_net -src config_clk_250m|clkout -dest no_periph|f2sdram_term_clock
+vds::export_pin no_pins_hps|agilex_5_soc_emac_ptp_clk emac_ptp_clk
+vds::export_pin no_pins_hps|agilex_5_soc_emac_timestamp_clk emac_timestamp_clk
+vds::export_pin no_pins_hps|agilex_5_soc_emac_timestamp_data emac_timestamp_data
+vds::export_pin no_pins_hps|emif_bank3a_hps_oct_0 emif_bank3a_hps_oct_0
+vds::export_pin no_pins_hps|emif_bank3a_hps_ref_clk emif_bank3a_hps_ref_clk
+vds::export_pin no_pins_hps|agilex_5_soc_hps2fpga_axi_clock hps2fpga_axi_clock
+vds::export_pin no_pins_hps|agilex_5_soc_hps2fpga_axi_reset hps2fpga_axi_reset
+vds::export_pin no_pins_hps|agilex_5_soc_i2c0_scl_i i2c0_scl_i
+vds::export_pin no_pins_hps|agilex_5_soc_lwhps2fpga_axi_clock lwhps2fpga_axi_clock
+vds::export_pin no_pins_hps|agilex_5_soc_lwhps2fpga_axi_reset lwhps2fpga_axi_reset
+vds::export_pin no_pins_hps|agilex_5_soc_emac0_app_rst emac0_app_rst
+vds::export_pin no_pins_hps|agilex_5_soc_h2f_reset h2f_reset
+vds::export_pin no_pins_hps|agilex_5_soc_h2f_user0_clk h2f_user0_clk
+vds::export_pin no_pins_hps|agilex_5_soc_h2f_user1_clk h2f_user1_clk
+vds::export_pin no_pins_hps|agilex_5_soc_i2c0_scl_oe i2c0_scl_oe
+vds::export_pin no_pins_hps|agilex_5_soc_spim0_sclk_out spim0_sclk_out
+vds::export_pin no_pins_hps|emif_bank3a_hps_mem_reset_n emif_bank3a_hps_mem_reset_n
+vds::connect_net -src usermode_entry|ninit_done -dest no_pins_hps|agilex_5_soc_f2sdram_axi_reset
+vds::connect_net -src usermode_entry|ninit_done -dest no_pins_hps|agilex_5_soc_fpga2hps_reset
+vds::connect_net -src usermode_entry|ninit_done -dest no_periph|f2h_term_reset
+vds::connect_net -src usermode_entry|ninit_done -dest no_periph|f2sdram_term_reset
+vds::set_domain_properties {qsys_mm.burstAdapterImplementation GENERIC_CONVERTER qsys_mm.clockCrossingAdapter HANDSHAKE qsys_mm.enableAllPipelines FALSE qsys_mm.enableEccProtection FALSE qsys_mm.enableInstrumentation FALSE qsys_mm.enableOutOfOrderSupport FALSE qsys_mm.fifoDepth 8 qsys_mm.insertDefaultSlave FALSE qsys_mm.interconnectResetSource DEFAULT qsys_mm.maxAdditionalLatency 1 qsys_mm.optimizeRdFifoSize FALSE qsys_mm.piplineType PIPELINE_STAGE qsys_mm.responseFifoType REGISTER_BASED qsys_mm.splitCommandsFor4KBoundary FALSE qsys_mm.syncResets TRUE qsys_mm.widthAdapterImplementation GENERIC_CONVERTER } no_periph.f2h_term_ace5lite_manager
+vds::set_domain_properties {qsys_mm.burstAdapterImplementation GENERIC_CONVERTER qsys_mm.clockCrossingAdapter HANDSHAKE qsys_mm.enableAllPipelines FALSE qsys_mm.enableEccProtection FALSE qsys_mm.enableInstrumentation FALSE qsys_mm.enableOutOfOrderSupport FALSE qsys_mm.fifoDepth 8 qsys_mm.insertDefaultSlave FALSE qsys_mm.interconnectResetSource DEFAULT qsys_mm.maxAdditionalLatency 1 qsys_mm.optimizeRdFifoSize FALSE qsys_mm.piplineType PIPELINE_STAGE qsys_mm.responseFifoType REGISTER_BASED qsys_mm.splitCommandsFor4KBoundary FALSE qsys_mm.syncResets TRUE qsys_mm.widthAdapterImplementation GENERIC_CONVERTER } no_periph.f2sdram_term_axi4_man
+
+vds::validate_system
+vds::save_system no_pins_vds_top
+
+post_message "Script completed successfully."

@@ -2,6 +2,7 @@
 #
 # SPDX-FileCopyrightText: Copyright (C) 2024 Intel Corporation
 # SPDX-FileCopyrightText: Copyright (C) 2025 Altera Corporation
+# SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
 # SPDX-License-Identifier: MIT-0
 #
 
@@ -52,7 +53,7 @@ tar xf ../../repo_downloads/toybox-${TAG_NAME:?}.tgz \
 	|| { echo "ERROR" ; exit 1 ; }
 
 # codeberg archive does not require renaming as github archive did
-# mv toybox-${TAG_NAME:?} toybox \
+#mv toybox-${TAG_NAME:?} toybox \
 #	|| { echo "ERROR" ; exit 1 ; }
 
 # change into the repo directory

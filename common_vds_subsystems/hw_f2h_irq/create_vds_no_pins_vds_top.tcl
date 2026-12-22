@@ -1,0 +1,202 @@
+#
+# SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
+# SPDX-License-Identifier: MIT-0
+#
+load_package vds
+# project_new no_pins_top
+# 
+# Info: Current script was exported with Quartus Prime Pro Release 26.3.1 Build 84
+# 
+regexp {[\.0-9]+} $quartus(version) import_release
+if {$import_release != "26.3.1"} {
+	post_message -type error "Cannot import script exported from Quartus Prime Pro version \"26.3.1 Build 84\" into current release \"$import_release\".\n\tOpen, upgrade, and validate the original system in VDS to ensure design correctness."
+	return
+}
+proc get_current_hier {} {
+set current_hier [vds::get_current_hier]
+if {$current_hier == "|"} {
+	set current_hier ""
+}
+return $current_hier
+}
+
+vds::create_system no_pins_vds_top -force
+vds::create_cell -vlnv altera.com:ip:altera_s10_configuration_clock:19.1.7 config_clk_250m
+vds::create_cell -properties { parameters:outputType {Reset Interface}  } -vlnv altera.com:ip:intel_user_rst_clkgate:1.0.1 usermode_entry
+vds::create_cell f2h_irq -type system -ref f2h_irq
+vds::create_cell no_periph -type system -ref no_periph
+vds::create_cell no_pins_hps -type system -ref no_pins_hps
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_0 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_0 0
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_10 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_10 10
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_11 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_11 11
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_12 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_12 12
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_13 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_13 13
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_14 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_14 14
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_15 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_15 15
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_16 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_16 16
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_17 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_17 17
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_18 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_18 18
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_19 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_19 19
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_1 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_1 1
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_20 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_20 20
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_21 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_21 21
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_22 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_22 22
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_23 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_23 23
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_24 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_24 24
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_25 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_25 25
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_26 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_26 26
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_27 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_27 27
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_28 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_28 28
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_29 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_29 29
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_2 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_2 2
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_30 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_30 30
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_31 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_31 31
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_32 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_32 0
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_33 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_33 1
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_34 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_34 2
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_35 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_35 3
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_36 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_36 4
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_37 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_37 5
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_38 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_38 6
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_39 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_39 7
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_3 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_3 3
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_40 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_40 8
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_41 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_41 9
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_42 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_42 10
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_43 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_43 11
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_44 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_44 12
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_45 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_45 13
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_46 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_46 14
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_47 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_47 15
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_48 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_48 16
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_49 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_49 17
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_4 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_4 4
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_50 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_50 18
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_51 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_51 19
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_52 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_52 20
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_53 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_53 21
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_54 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_54 22
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_55 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_55 23
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_56 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_56 24
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_57 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_57 25
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_58 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_58 26
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_59 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_59 27
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_5 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_5 5
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_60 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_60 28
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_61 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_61 29
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_62 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_62 30
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_63 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq1
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq1/f2h_irq.gp_out_irq_f2h_irq_63 31
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_6 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_6 6
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_7 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_7 7
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_8 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_8 8
+vds::connect_interface_net -dest f2h_irq|gp_out_irq_f2h_irq_9 -src no_pins_hps|agilex_5_soc_fpga2hps_interrupt_irq0
+vds::set_interrupt_irq -connection no_pins_hps.agilex_5_soc_fpga2hps_interrupt_irq0/f2h_irq.gp_out_irq_f2h_irq_9 9
+vds::connect_interface_net -dest no_pins_hps|agilex_5_soc_hps_gp -src f2h_irq|hps_gp_split_hps_gp
+vds::connect_interface_net -dest no_pins_hps|agilex_5_soc_fpga2hps -src no_periph|f2h_term_ace5lite_manager
+vds::assign_base_address -connection no_periph.f2h_term_ace5lite_manager/no_pins_hps.agilex_5_soc_fpga2hps 0x0000
+vds::connect_interface_net -dest no_pins_hps|agilex_5_soc_f2sdram -src no_periph|f2sdram_term_axi4_man
+vds::assign_base_address -connection no_periph.f2sdram_term_axi4_man/no_pins_hps.agilex_5_soc_f2sdram 0x0000
+vds::export_interface_pin no_pins_hps|agilex_5_soc_emac0 emac0
+vds::export_interface_pin no_pins_hps|emif_bank3a_hps_mem_0 emif_bank3a_hps_mem_0
+vds::export_interface_pin no_pins_hps|emif_bank3a_hps_mem_ck_0 emif_bank3a_hps_mem_ck_0
+vds::export_interface_pin no_pins_hps|agilex_5_soc_hps2fpga hps2fpga
+vds::export_interface_pin no_pins_hps|agilex_5_soc_hps_io hps_io
+vds::export_interface_pin no_pins_hps|agilex_5_soc_i2c0 i2c0
+vds::export_interface_pin no_pins_hps|agilex_5_soc_lwhps2fpga lwhps2fpga
+vds::export_interface_pin no_pins_hps|agilex_5_soc_spim0 spim0
+vds::export_interface_pin no_pins_hps|agilex_5_soc_uart1 uart1
+vds::connect_net -src config_clk_250m|clkout -dest no_pins_hps|agilex_5_soc_f2sdram_axi_clock
+vds::connect_net -src config_clk_250m|clkout -dest no_pins_hps|agilex_5_soc_fpga2hps_clock
+vds::connect_net -src config_clk_250m|clkout -dest no_periph|f2h_term_clock
+vds::connect_net -src config_clk_250m|clkout -dest no_periph|f2sdram_term_clock
+vds::export_pin no_pins_hps|agilex_5_soc_emac_ptp_clk emac_ptp_clk
+vds::export_pin no_pins_hps|agilex_5_soc_emac_timestamp_clk emac_timestamp_clk
+vds::export_pin no_pins_hps|agilex_5_soc_emac_timestamp_data emac_timestamp_data
+vds::export_pin no_pins_hps|emif_bank3a_hps_oct_0 emif_bank3a_hps_oct_0
+vds::export_pin no_pins_hps|emif_bank3a_hps_ref_clk emif_bank3a_hps_ref_clk
+vds::export_pin no_pins_hps|agilex_5_soc_hps2fpga_axi_clock hps2fpga_axi_clock
+vds::export_pin no_pins_hps|agilex_5_soc_hps2fpga_axi_reset hps2fpga_axi_reset
+vds::export_pin no_pins_hps|agilex_5_soc_i2c0_scl_i i2c0_scl_i
+vds::export_pin no_pins_hps|agilex_5_soc_lwhps2fpga_axi_clock lwhps2fpga_axi_clock
+vds::export_pin no_pins_hps|agilex_5_soc_lwhps2fpga_axi_reset lwhps2fpga_axi_reset
+vds::export_pin no_pins_hps|agilex_5_soc_emac0_app_rst emac0_app_rst
+vds::export_pin no_pins_hps|agilex_5_soc_h2f_reset h2f_reset
+vds::export_pin no_pins_hps|agilex_5_soc_h2f_user0_clk h2f_user0_clk
+vds::export_pin no_pins_hps|agilex_5_soc_h2f_user1_clk h2f_user1_clk
+vds::export_pin no_pins_hps|agilex_5_soc_i2c0_scl_oe i2c0_scl_oe
+vds::export_pin no_pins_hps|agilex_5_soc_spim0_sclk_out spim0_sclk_out
+vds::export_pin no_pins_hps|emif_bank3a_hps_mem_reset_n emif_bank3a_hps_mem_reset_n
+vds::connect_net -src usermode_entry|ninit_done -dest no_pins_hps|agilex_5_soc_f2sdram_axi_reset
+vds::connect_net -src usermode_entry|ninit_done -dest no_pins_hps|agilex_5_soc_fpga2hps_reset
+vds::connect_net -src usermode_entry|ninit_done -dest no_periph|f2h_term_reset
+vds::connect_net -src usermode_entry|ninit_done -dest no_periph|f2sdram_term_reset
+vds::set_domain_properties {qsys_mm.burstAdapterImplementation GENERIC_CONVERTER qsys_mm.clockCrossingAdapter HANDSHAKE qsys_mm.enableAllPipelines FALSE qsys_mm.enableEccProtection FALSE qsys_mm.enableInstrumentation FALSE qsys_mm.enableOutOfOrderSupport FALSE qsys_mm.fifoDepth 8 qsys_mm.insertDefaultSlave FALSE qsys_mm.interconnectResetSource DEFAULT qsys_mm.maxAdditionalLatency 1 qsys_mm.optimizeRdFifoSize FALSE qsys_mm.piplineType PIPELINE_STAGE qsys_mm.responseFifoType REGISTER_BASED qsys_mm.splitCommandsFor4KBoundary FALSE qsys_mm.syncResets TRUE qsys_mm.widthAdapterImplementation GENERIC_CONVERTER } no_periph.f2h_term_ace5lite_manager
+vds::set_domain_properties {qsys_mm.burstAdapterImplementation GENERIC_CONVERTER qsys_mm.clockCrossingAdapter HANDSHAKE qsys_mm.enableAllPipelines FALSE qsys_mm.enableEccProtection FALSE qsys_mm.enableInstrumentation FALSE qsys_mm.enableOutOfOrderSupport FALSE qsys_mm.fifoDepth 8 qsys_mm.insertDefaultSlave FALSE qsys_mm.interconnectResetSource DEFAULT qsys_mm.maxAdditionalLatency 1 qsys_mm.optimizeRdFifoSize FALSE qsys_mm.piplineType PIPELINE_STAGE qsys_mm.responseFifoType REGISTER_BASED qsys_mm.splitCommandsFor4KBoundary FALSE qsys_mm.syncResets TRUE qsys_mm.widthAdapterImplementation GENERIC_CONVERTER } no_periph.f2sdram_term_axi4_man
+
+vds::validate_system
+vds::save_system no_pins_vds_top
+
+post_message "Script completed successfully."

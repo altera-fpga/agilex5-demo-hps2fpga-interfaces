@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: Copyright (C) 2024 Intel Corporation
  * SPDX-FileCopyrightText: Copyright (C) 2025 Altera Corporation
+ * SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
  * SPDX-License-Identifier: MIT-0
  */
 
@@ -668,6 +669,9 @@ menu_loop:
 				break;
 			case(USERCODE_TERASICDE25NAN):
 				puts("Terasic DE25-Nano");
+				break;
+			case(USERCODE_TERASICDE25STD):
+				puts("Terasic DE25-Standard");
 				break;
 			default:
 				puts("UNKNOWN JTAG USERCODE");

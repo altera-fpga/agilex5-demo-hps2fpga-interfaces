@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT-0
 # SPDX-FileCopyrightText: Copyright(c) 2019-2020 Intel Corporation.
+# SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
 #
 #****************************************************************************
 #

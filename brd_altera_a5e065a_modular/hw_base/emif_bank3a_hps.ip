@@ -1,0 +1,2527 @@
+<?xml version="1.0" ?>
+<!--Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic
+functions, and any output files from any of the foregoing
+(including device programming or simulation files), and any
+associated documentation or information are expressly subject
+to the terms and conditions of the Altera Program License
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.-->
+<ipxact:component xmlns:altera="http://www.altera.com/XMLSchema/IPXact2014/extensions" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014">
+  <ipxact:vendor>Altera Corporation</ipxact:vendor>
+  <ipxact:library>emif_bank3a_hps</ipxact:library>
+  <ipxact:name>emif_io96b_ecc_hps_0</ipxact:name>
+  <ipxact:version>1.0</ipxact:version>
+  <ipxact:busInterfaces>
+    <ipxact:busInterface>
+      <ipxact:name>ref_clk</ipxact:name>
+      <ipxact:busType vendor="altera" library="altera" name="clock" version="26.3"></ipxact:busType>
+      <ipxact:abstractionTypes>
+        <ipxact:abstractionType>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="clock" version="26.3"></ipxact:abstractionRef>
+          <ipxact:portMaps>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>clk</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>ref_clk</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+          </ipxact:portMaps>
+        </ipxact:abstractionType>
+      </ipxact:abstractionTypes>
+      <ipxact:slave></ipxact:slave>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="clockRate" type="longint">
+          <ipxact:name>clockRate</ipxact:name>
+          <ipxact:displayName>Clock rate</ipxact:displayName>
+          <ipxact:value>0</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="externallyDriven" type="bit">
+          <ipxact:name>externallyDriven</ipxact:name>
+          <ipxact:displayName>Externally driven</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="ptfSchematicName" type="string">
+          <ipxact:name>ptfSchematicName</ipxact:name>
+          <ipxact:displayName>PTF schematic name</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </ipxact:busInterface>
+    <ipxact:busInterface>
+      <ipxact:name>io96b0_to_hps</ipxact:name>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:abstractionTypes>
+        <ipxact:abstractionType>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:portMaps>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_clk</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_clock</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_reset_n</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_reset_n</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_awaddr</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_awaddr</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_awvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_awvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_awready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_awready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_araddr</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_araddr</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_arvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_arvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_arready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_arready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_wdata</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_wdata</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_wvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_wvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_wready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_wready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_rresp</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_rresp</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_rdata</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_rdata</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_rvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_rvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_rready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_rready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_bresp</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_bresp</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_bvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_bvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_bready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_bready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_awprot</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_awprot</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_arprot</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_arprot</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>ch0_axil_wstrb</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_noc_axi4lite_wstrb</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awaddr</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awaddr</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awburst</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awburst</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awlen</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awlen</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awlock</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awlock</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awqos</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awqos</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awsize</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awsize</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awuser</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awuser</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awprot</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awprot</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_awready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_awready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_araddr</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_araddr</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arburst</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arburst</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arlen</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arlen</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arlock</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arlock</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arqos</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arqos</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arsize</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arsize</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_aruser</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_aruser</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arprot</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arprot</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_arready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_arready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_wdata</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_wdata</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_wstrb</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_wstrb</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_wlast</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_wlast</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_wvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_wvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_wready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_wready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_bready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_bready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_bid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_bid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_bresp</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_bresp</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_bvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_bvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_rready</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_rready</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_rdata</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_rdata</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_rid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_rid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_rlast</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_rlast</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_rresp</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_rresp</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_rvalid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_rvalid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_clk</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>noc_aclk_0</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_reset_n</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>noc_rst_n_0</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_wuser</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_wuser</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>axi4_ch0_ruser</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>s0_axi4_ruser</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+          </ipxact:portMaps>
+        </ipxact:abstractionType>
+      </ipxact:abstractionTypes>
+      <ipxact:slave></ipxact:slave>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="associatedClock" type="string">
+          <ipxact:name>associatedClock</ipxact:name>
+          <ipxact:displayName>associatedClock</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="associatedReset" type="string">
+          <ipxact:name>associatedReset</ipxact:name>
+          <ipxact:displayName>associatedReset</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="prSafe" type="bit">
+          <ipxact:name>prSafe</ipxact:name>
+          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </ipxact:busInterface>
+    <ipxact:busInterface>
+      <ipxact:name>mem_0</ipxact:name>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:abstractionTypes>
+        <ipxact:abstractionType>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:portMaps>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_cke</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_cke</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_odt</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_odt</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_cs_n</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_cs_n</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_a</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_a</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_ba</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_ba</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_bg</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_bg</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_act_n</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_act_n</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_par</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_par</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_dq</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_dq</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_dqs_t</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_dqs_t</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_dqs_c</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_dqs_c</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_alert_n</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_alert_n</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+          </ipxact:portMaps>
+        </ipxact:abstractionType>
+      </ipxact:abstractionTypes>
+      <ipxact:slave></ipxact:slave>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="associatedClock" type="string">
+          <ipxact:name>associatedClock</ipxact:name>
+          <ipxact:displayName>associatedClock</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="associatedReset" type="string">
+          <ipxact:name>associatedReset</ipxact:name>
+          <ipxact:displayName>associatedReset</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="prSafe" type="bit">
+          <ipxact:name>prSafe</ipxact:name>
+          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </ipxact:busInterface>
+    <ipxact:busInterface>
+      <ipxact:name>mem_ck_0</ipxact:name>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:abstractionTypes>
+        <ipxact:abstractionType>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:portMaps>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_ck_t</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_ck_t</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_ck_c</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_ck_c</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+          </ipxact:portMaps>
+        </ipxact:abstractionType>
+      </ipxact:abstractionTypes>
+      <ipxact:slave></ipxact:slave>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="associatedClock" type="string">
+          <ipxact:name>associatedClock</ipxact:name>
+          <ipxact:displayName>associatedClock</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="associatedReset" type="string">
+          <ipxact:name>associatedReset</ipxact:name>
+          <ipxact:displayName>associatedReset</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="prSafe" type="bit">
+          <ipxact:name>prSafe</ipxact:name>
+          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </ipxact:busInterface>
+    <ipxact:busInterface>
+      <ipxact:name>mem_reset_n</ipxact:name>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:abstractionTypes>
+        <ipxact:abstractionType>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:portMaps>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>mem_reset_n</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>mem_0_reset_n</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+          </ipxact:portMaps>
+        </ipxact:abstractionType>
+      </ipxact:abstractionTypes>
+      <ipxact:slave></ipxact:slave>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="associatedClock" type="string">
+          <ipxact:name>associatedClock</ipxact:name>
+          <ipxact:displayName>associatedClock</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="associatedReset" type="string">
+          <ipxact:name>associatedReset</ipxact:name>
+          <ipxact:displayName>associatedReset</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="prSafe" type="bit">
+          <ipxact:name>prSafe</ipxact:name>
+          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </ipxact:busInterface>
+    <ipxact:busInterface>
+      <ipxact:name>oct_0</ipxact:name>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:abstractionTypes>
+        <ipxact:abstractionType>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:portMaps>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>oct_rzqin</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>oct_rzqin_0</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+          </ipxact:portMaps>
+        </ipxact:abstractionType>
+      </ipxact:abstractionTypes>
+      <ipxact:slave></ipxact:slave>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="associatedClock" type="string">
+          <ipxact:name>associatedClock</ipxact:name>
+          <ipxact:displayName>associatedClock</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="associatedReset" type="string">
+          <ipxact:name>associatedReset</ipxact:name>
+          <ipxact:displayName>associatedReset</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="prSafe" type="bit">
+          <ipxact:name>prSafe</ipxact:name>
+          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </ipxact:busInterface>
+  </ipxact:busInterfaces>
+  <ipxact:model>
+    <ipxact:views>
+      <ipxact:view>
+        <ipxact:name>QUARTUS_SYNTH</ipxact:name>
+        <ipxact:envIdentifier>:quartus.altera.com:</ipxact:envIdentifier>
+        <ipxact:componentInstantiationRef>QUARTUS_SYNTH</ipxact:componentInstantiationRef>
+      </ipxact:view>
+    </ipxact:views>
+    <ipxact:instantiations>
+      <ipxact:componentInstantiation>
+        <ipxact:name>QUARTUS_SYNTH</ipxact:name>
+        <ipxact:moduleName>emif_io96b_ecc_hps</ipxact:moduleName>
+        <ipxact:fileSetRef>
+          <ipxact:localName>QUARTUS_SYNTH</ipxact:localName>
+        </ipxact:fileSetRef>
+      </ipxact:componentInstantiation>
+    </ipxact:instantiations>
+    <ipxact:ports>
+      <ipxact:port>
+        <ipxact:name>ref_clk</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>noc_aclk_0</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>noc_rst_n_0</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_clock</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_reset_n</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_awaddr</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>26</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_awvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_awready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_araddr</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>26</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_arvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_arready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_wdata</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>31</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_wvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_wready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_rresp</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_rdata</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>31</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_rvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_rready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_bresp</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_bvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_bready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_awprot</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>2</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_wstrb</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>3</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_noc_axi4lite_arprot</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>2</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awaddr</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>39</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awburst</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>6</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awlen</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>7</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awlock</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awqos</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>3</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awsize</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>2</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awuser</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>13</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awprot</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>2</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_awready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_araddr</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>39</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arburst</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>6</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arlen</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>7</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arlock</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arqos</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>3</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arsize</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>2</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_aruser</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>13</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arprot</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>2</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_arready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_wdata</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>255</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_wstrb</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>31</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_wlast</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_wvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_wready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_bready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_bid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>6</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_bresp</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_bvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_rready</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_rdata</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>255</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_rid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>6</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_rlast</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_rresp</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_rvalid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_wuser</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>31</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>s0_axi4_ruser</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>31</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_cke</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_odt</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_cs_n</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_a</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>16</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_ba</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_bg</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>1</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_act_n</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_par</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_dq</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>inout</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>39</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_dqs_t</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>inout</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>4</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_dqs_c</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>inout</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>4</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_alert_n</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_mem_dbi_n</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>inout</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>4</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_ck_t</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_ck_c</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>mem_0_reset_n</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>oct_rzqin_0</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>in</ipxact:direction>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+    </ipxact:ports>
+  </ipxact:model>
+  <ipxact:vendorExtensions>
+    <altera:entity_info>
+      <ipxact:vendor>Altera Corporation</ipxact:vendor>
+      <ipxact:library>emif_bank3a_hps</ipxact:library>
+      <ipxact:name>emif_io96b_ecc_hps</ipxact:name>
+      <ipxact:version>1.0</ipxact:version>
+    </altera:entity_info>
+    <altera:altera_module_parameters>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="TULIP_SYSINFO_UNIQUE_ID" type="string">
+          <ipxact:name>TULIP_SYSINFO_UNIQUE_ID</ipxact:name>
+          <ipxact:displayName>TULIP: instance ID</ipxact:displayName>
+          <ipxact:value>emif_bank3a_hps_emif_io96b_ecc_hps_0</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_BOARD" type="string">
+          <ipxact:name>SYSINFO_BOARD</ipxact:name>
+          <ipxact:displayName>SYSINFO_BOARD</ipxact:displayName>
+          <ipxact:value>default</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_BOARD_TRAIT" type="string">
+          <ipxact:name>SYSINFO_BOARD_TRAIT</ipxact:name>
+          <ipxact:displayName>SYSINFO_BOARD_TRAIT</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE" type="string">
+          <ipxact:name>SYSINFO_DEVICE</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE</ipxact:displayName>
+          <ipxact:value>A5ED065AB32AE1V</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_FAMILY" type="string">
+          <ipxact:name>SYSINFO_DEVICE_FAMILY</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_FAMILY</ipxact:displayName>
+          <ipxact:value>Agilex 5</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_SPEEDGRADE" type="string">
+          <ipxact:name>SYSINFO_DEVICE_SPEEDGRADE</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_SPEEDGRADE</ipxact:displayName>
+          <ipxact:value>1</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_DIE_REVISIONS" type="string">
+          <ipxact:name>SYSINFO_DEVICE_DIE_REVISIONS</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_DIE_REVISIONS</ipxact:displayName>
+          <ipxact:value>MAIN_SM7_REVB</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_TEMPERATURE_GRADE" type="string">
+          <ipxact:name>SYSINFO_DEVICE_TEMPERATURE_GRADE</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_TEMPERATURE_GRADE</ipxact:displayName>
+          <ipxact:value>EXTENDED</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_POWER_MODEL" type="string">
+          <ipxact:name>SYSINFO_DEVICE_POWER_MODEL</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_POWER_MODEL</ipxact:displayName>
+          <ipxact:value>STANDARD_POWER</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_SUPPORTS_VID" type="string">
+          <ipxact:name>SYSINFO_SUPPORTS_VID</ipxact:name>
+          <ipxact:displayName>SYSINFO_SUPPORTS_VID</ipxact:displayName>
+          <ipxact:value>1</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_IOBANK_REVISION" type="string">
+          <ipxact:name>SYSINFO_DEVICE_IOBANK_REVISION</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_IOBANK_REVISION</ipxact:displayName>
+          <ipxact:value>IO96B_REVB1</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_GROUP" type="string">
+          <ipxact:name>SYSINFO_DEVICE_GROUP</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_GROUP</ipxact:displayName>
+          <ipxact:value>A</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_FAMILY_VARIANT" type="string">
+          <ipxact:name>SYSINFO_FAMILY_VARIANT</ipxact:name>
+          <ipxact:displayName>SYSINFO_FAMILY_VARIANT</ipxact:displayName>
+          <ipxact:value>E-Series with Quad HPS\, XCVR\, Crypto Services\, Post Quantum Cryptography</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="SYSINFO_DEVICE_BASE_DIE" type="string">
+          <ipxact:name>SYSINFO_DEVICE_BASE_DIE</ipxact:name>
+          <ipxact:displayName>SYSINFO_DEVICE_BASE_DIE</ipxact:displayName>
+          <ipxact:value>SM7REVB</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="EMIF_PROTOCOL" type="string">
+          <ipxact:name>EMIF_PROTOCOL</ipxact:name>
+          <ipxact:displayName>Technology Generation</ipxact:displayName>
+          <ipxact:value>DDR4_COMP</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="EMIF_TOPOLOGY" type="string">
+          <ipxact:name>EMIF_TOPOLOGY</ipxact:name>
+          <ipxact:displayName>HPS-EMIF Configuration</ipxact:displayName>
+          <ipxact:value>1x32</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="EMIF_RZQ_SHARING" type="bit">
+          <ipxact:name>EMIF_RZQ_SHARING</ipxact:name>
+          <ipxact:displayName>Enable RZQ Sharing</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="EMIF_REF_CLK_SHARING" type="bit">
+          <ipxact:name>EMIF_REF_CLK_SHARING</ipxact:name>
+          <ipxact:displayName>Enable Reference Clock Sharing</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="EX_DESIGN_EMIF_INDEX" type="string">
+          <ipxact:name>EX_DESIGN_EMIF_INDEX</ipxact:name>
+          <ipxact:displayName>Example Design EMIF Index</ipxact:displayName>
+          <ipxact:value>0</ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </altera:altera_module_parameters>
+    <altera:altera_system_parameters>
+      <ipxact:parameters>
+        <ipxact:parameter parameterId="board" type="string">
+          <ipxact:name>board</ipxact:name>
+          <ipxact:displayName>Board</ipxact:displayName>
+          <ipxact:value>default</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="device" type="string">
+          <ipxact:name>device</ipxact:name>
+          <ipxact:displayName>Device</ipxact:displayName>
+          <ipxact:value>A5ED065AB32AE1V</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="deviceFamily" type="string">
+          <ipxact:name>deviceFamily</ipxact:name>
+          <ipxact:displayName>Device family</ipxact:displayName>
+          <ipxact:value>Agilex 5</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="deviceSpeedGrade" type="string">
+          <ipxact:name>deviceSpeedGrade</ipxact:name>
+          <ipxact:displayName>Device Speed Grade</ipxact:displayName>
+          <ipxact:value>1</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="generationId" type="int">
+          <ipxact:name>generationId</ipxact:name>
+          <ipxact:displayName>Generation Id</ipxact:displayName>
+          <ipxact:value>0</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="bonusData" type="string">
+          <ipxact:name>bonusData</ipxact:name>
+          <ipxact:displayName>bonusData</ipxact:displayName>
+          <ipxact:value>bonusData 
+{
+   element emif_io96b_ecc_hps_0
+   {
+      datum _sortIndex
+      {
+         value = "0";
+         type = "int";
+      }
+   }
+}
+</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="hideFromIPCatalog" type="bit">
+          <ipxact:name>hideFromIPCatalog</ipxact:name>
+          <ipxact:displayName>Hide from IP Catalog</ipxact:displayName>
+          <ipxact:value>true</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="lockedInterfaceDefinition" type="string">
+          <ipxact:name>lockedInterfaceDefinition</ipxact:name>
+          <ipxact:displayName>lockedInterfaceDefinition</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="systemInfos" type="string">
+          <ipxact:name>systemInfos</ipxact:name>
+          <ipxact:displayName>systemInfos</ipxact:displayName>
+          <ipxact:value>&lt;systemInfosDefinition&gt;
+    &lt;connPtSystemInfos/&gt;
+&lt;/systemInfosDefinition&gt;</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="dflBitArray" type="string">
+          <ipxact:name>dflBitArray</ipxact:name>
+          <ipxact:displayName>dflBitArray</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="cpuInfo" type="string">
+          <ipxact:name>cpuInfo</ipxact:name>
+          <ipxact:displayName>cpuInfo</ipxact:displayName>
+          <ipxact:value></ipxact:value>
+        </ipxact:parameter>
+      </ipxact:parameters>
+    </altera:altera_system_parameters>
+    <altera:altera_interface_boundary>
+      <altera:interface_mapping altera:name="io96b0_to_hps" altera:internal="emif_io96b_ecc_hps_0.io96b0_to_hps" altera:type="conduit" altera:dir="end">
+        <altera:port_mapping altera:name="noc_aclk_0" altera:internal="noc_aclk_0"></altera:port_mapping>
+        <altera:port_mapping altera:name="noc_rst_n_0" altera:internal="noc_rst_n_0"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_araddr" altera:internal="s0_axi4_araddr"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arburst" altera:internal="s0_axi4_arburst"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arid" altera:internal="s0_axi4_arid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arlen" altera:internal="s0_axi4_arlen"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arlock" altera:internal="s0_axi4_arlock"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arprot" altera:internal="s0_axi4_arprot"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arqos" altera:internal="s0_axi4_arqos"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arready" altera:internal="s0_axi4_arready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arsize" altera:internal="s0_axi4_arsize"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_aruser" altera:internal="s0_axi4_aruser"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_arvalid" altera:internal="s0_axi4_arvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awaddr" altera:internal="s0_axi4_awaddr"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awburst" altera:internal="s0_axi4_awburst"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awid" altera:internal="s0_axi4_awid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awlen" altera:internal="s0_axi4_awlen"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awlock" altera:internal="s0_axi4_awlock"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awprot" altera:internal="s0_axi4_awprot"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awqos" altera:internal="s0_axi4_awqos"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awready" altera:internal="s0_axi4_awready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awsize" altera:internal="s0_axi4_awsize"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awuser" altera:internal="s0_axi4_awuser"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_awvalid" altera:internal="s0_axi4_awvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_bid" altera:internal="s0_axi4_bid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_bready" altera:internal="s0_axi4_bready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_bresp" altera:internal="s0_axi4_bresp"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_bvalid" altera:internal="s0_axi4_bvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_rdata" altera:internal="s0_axi4_rdata"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_rid" altera:internal="s0_axi4_rid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_rlast" altera:internal="s0_axi4_rlast"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_rready" altera:internal="s0_axi4_rready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_rresp" altera:internal="s0_axi4_rresp"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_ruser" altera:internal="s0_axi4_ruser"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_rvalid" altera:internal="s0_axi4_rvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_wdata" altera:internal="s0_axi4_wdata"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_wlast" altera:internal="s0_axi4_wlast"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_wready" altera:internal="s0_axi4_wready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_wstrb" altera:internal="s0_axi4_wstrb"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_wuser" altera:internal="s0_axi4_wuser"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_axi4_wvalid" altera:internal="s0_axi4_wvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_araddr" altera:internal="s0_noc_axi4lite_araddr"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_arprot" altera:internal="s0_noc_axi4lite_arprot"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_arready" altera:internal="s0_noc_axi4lite_arready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_arvalid" altera:internal="s0_noc_axi4lite_arvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_awaddr" altera:internal="s0_noc_axi4lite_awaddr"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_awprot" altera:internal="s0_noc_axi4lite_awprot"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_awready" altera:internal="s0_noc_axi4lite_awready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_awvalid" altera:internal="s0_noc_axi4lite_awvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_bready" altera:internal="s0_noc_axi4lite_bready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_bresp" altera:internal="s0_noc_axi4lite_bresp"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_bvalid" altera:internal="s0_noc_axi4lite_bvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_clock" altera:internal="s0_noc_axi4lite_clock"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_rdata" altera:internal="s0_noc_axi4lite_rdata"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_reset_n" altera:internal="s0_noc_axi4lite_reset_n"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_rready" altera:internal="s0_noc_axi4lite_rready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_rresp" altera:internal="s0_noc_axi4lite_rresp"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_rvalid" altera:internal="s0_noc_axi4lite_rvalid"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_wdata" altera:internal="s0_noc_axi4lite_wdata"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_wready" altera:internal="s0_noc_axi4lite_wready"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_wstrb" altera:internal="s0_noc_axi4lite_wstrb"></altera:port_mapping>
+        <altera:port_mapping altera:name="s0_noc_axi4lite_wvalid" altera:internal="s0_noc_axi4lite_wvalid"></altera:port_mapping>
+      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="mem_0" altera:internal="emif_io96b_ecc_hps_0.mem_0" altera:type="conduit" altera:dir="end">
+        <altera:port_mapping altera:name="mem_0_a" altera:internal="mem_0_a"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_act_n" altera:internal="mem_0_act_n"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_alert_n" altera:internal="mem_0_alert_n"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_ba" altera:internal="mem_0_ba"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_bg" altera:internal="mem_0_bg"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_cke" altera:internal="mem_0_cke"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_cs_n" altera:internal="mem_0_cs_n"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_dq" altera:internal="mem_0_dq"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_dqs_c" altera:internal="mem_0_dqs_c"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_dqs_t" altera:internal="mem_0_dqs_t"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_odt" altera:internal="mem_0_odt"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_par" altera:internal="mem_0_par"></altera:port_mapping>
+      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="mem_ck_0" altera:internal="emif_io96b_ecc_hps_0.mem_ck_0" altera:type="conduit" altera:dir="end">
+        <altera:port_mapping altera:name="mem_0_ck_c" altera:internal="mem_0_ck_c"></altera:port_mapping>
+        <altera:port_mapping altera:name="mem_0_ck_t" altera:internal="mem_0_ck_t"></altera:port_mapping>
+      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="mem_reset_n" altera:internal="emif_io96b_ecc_hps_0.mem_reset_n" altera:type="conduit" altera:dir="end">
+        <altera:port_mapping altera:name="mem_0_reset_n" altera:internal="mem_0_reset_n"></altera:port_mapping>
+      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="oct_0" altera:internal="emif_io96b_ecc_hps_0.oct_0" altera:type="conduit" altera:dir="end">
+        <altera:port_mapping altera:name="oct_rzqin_0" altera:internal="oct_rzqin_0"></altera:port_mapping>
+      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="ref_clk" altera:internal="emif_io96b_ecc_hps_0.ref_clk" altera:type="clock" altera:dir="end">
+        <altera:port_mapping altera:name="ref_clk" altera:internal="ref_clk"></altera:port_mapping>
+      </altera:interface_mapping>
+    </altera:altera_interface_boundary>
+    <altera:altera_ecc_parameter_mappings altera:parentModule="">
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="refclk_bridge" altera:version="1.0" altera:kind="qsys_interface_bridge">
+        <altera:altera_ecc_parameter altera:parameterName="INTERFACES" altera:parameterValue="refclk_in        clock    sink,refclk_out       clock    source,refclk_in_gpio   conduit  end,refclk_out_gpio  conduit  start"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CONNECTIONS" altera:parameterValue="refclk_in        refclk_in_gpio,refclk_out_gpio  refclk_out"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CUSTOM_ELABORATION_COMMANDS" altera:parameterValue=""></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PORTS" altera:parameterValue="refclk_in        refclk_in         clk      input    1,refclk_out       refclk_out        clk      output   1,refclk_in_gpio   refclk_in_gpio    export   output   1,refclk_out_gpio  refclk_out_gpio   export   input    1"></altera:altera_ecc_parameter>
+      </altera:altera_ecc_module_parameters_mapping>
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="refclk_gpio" altera:version="23.0.0" altera:kind="altera_gpio">
+        <altera:altera_ecc_parameter altera:parameterName="EXT_DRIVER_PARAM" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="GENERATE_SDC_FILE" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_pseudo_diff" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_io_reg_mode" altera:parameterValue="none"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="IP_MIGRATE_PORT_MAP_FILE" altera:parameterValue="altddio_bidir_port_map.csv"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="ALWAYS_GENERATE_QSYS_EXAMPLE_DESIGN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="SIZE" altera:parameterValue="1"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_use_puen" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PIN_TYPE_GUI" altera:parameterValue="Input"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_diff_buff" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_separate_io_clks" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_hr_logic" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_ddio_with_delay" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_enable_cke" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_areset_mode" altera:parameterValue="None"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_enable_termination_ports" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_bus_hold" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_use_oe" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_sreset_mode" altera:parameterValue="None"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_enable_migratable_port_names" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="gui_open_drain" altera:parameterValue="false"></altera:altera_ecc_parameter>
+      </altera:altera_ecc_module_parameters_mapping>
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="emif_0_ddr4comp" altera:version="5.0.0" altera:kind="emif_io96b_ddr4comp">
+        <altera:altera_ecc_parameter altera:parameterName="PHY_CS_TX_EQUALIZATION" altera:parameterValue="OFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_DIE_DENSITY_GBITS" altera:parameterValue="16"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_RD_PREAMBLE_MODE" altera:parameterValue="1.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TWTR_L_CRC_DM_NS" altera:parameterValue="3.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TREFI_NS" altera:parameterValue="7800.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TWR_CRC_DM_NS" altera:parameterValue="3.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TMPRR_NS" altera:parameterValue="1.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_NOC_PLL_REFCLK_FREQ_MHZ" altera:parameterValue="100"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_R2W_SAMECS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_CHANNEL_CS_WIDTH" altera:parameterValue="1"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_FIXED_W_PRIORITY" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_S_CK_OUTPUT_OHM" altera:parameterValue="SERIES_34_OHM_CAL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="INSTANCE_ID" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_AC_PARITY_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_S_DQ_OUTPUT_OHM" altera:parameterValue="SERIES_34_OHM_CAL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRFC_NS" altera:parameterValue="550.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_DQ_VREF" altera:parameterValue="68.3"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_WR_PREAMBLE_MODE" altera:parameterValue="1.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_ECC_WRITEBACK_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRCD_NS" altera:parameterValue="13.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TXS_DLL_NS" altera:parameterValue="597.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_DIE_DQ_WIDTH" altera:parameterValue="8"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_CLAMSHELL_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TWTR_S_CRC_DM_NS" altera:parameterValue="3.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_TG_WIDE_IF" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_DQ_X_IDLE" altera:parameterValue="off"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRC_NS" altera:parameterValue="45.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_OPERATING_FREQ_MHZ" altera:parameterValue="1333.333"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_FIXED_R_PRIORITY" altera:parameterValue="1"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TMOD_NS" altera:parameterValue="24.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_FORCE_MIN_4_AC_LANES_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRRD_L_NS" altera:parameterValue="6.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_ALERT_N_PLACEMENT" altera:parameterValue="AC2"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_AC_PLACEMENT" altera:parameterValue="BOT"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_AUTO_PRECHARGE_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_FIXED_PRIORITY_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_REFCLK_FREQ_MHZ_AUTOSET_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_SIDEBAND_ACCESS_MODE_AUTOSET_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TFAW_DLR_NS" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCCD_DLR_NS" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_DQ_VREF" altera:parameterValue="35"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCPDED_NS" altera:parameterValue="4.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_GEN_SYNTH" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCCD_L_NS" altera:parameterValue="5.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_USER_PLL_OUTPUT_FREQ_MHZ_AUTOSET_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_W2W_SAMECS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_PMON_INTERNAL_JAMB_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_RANKS_SHARE_CK_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_GPIO_IO_STD_TYPE" altera:parameterValue="LVCMOS"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRAS_NS" altera:parameterValue="35.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_AC_MIRRORING_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="ADV_CAL_ENABLE_REQ" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TDQSCK_NS" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_CK_SLEW_RATE" altera:parameterValue="FASTEST"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="ADV_CAL_ENABLE_MARGIN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_FINE_GRANULARITY_REFRESH_MODE" altera:parameterValue="1.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="ADV_CAL_INIT_MEM" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_MAINBAND_ACCESS_MODE" altera:parameterValue="HARD_PATH"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TWTR_S_NS" altera:parameterValue="2.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_CWL_CYC" altera:parameterValue="14.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="JEDEC_OVERRIDE_TABLE_PARAM_NAME" altera:parameterValue="MEM_TRAS_NS,MEM_TCCD_L_NS,MEM_TCCD_S_NS,MEM_TRRD_L_NS,MEM_TFAW_NS,MEM_TWTR_L_NS,MEM_TWTR_S_NS,MEM_TMRD_NS,MEM_TCKSRE_NS,MEM_TCKSRX_NS,MEM_TCKE_NS,MEM_TMPRR_NS,MEM_TCKESR_CYC,MEM_TXP_NS,MEM_TXS_DLL_NS,MEM_TCPDED_NS,MEM_TMOD_NS,MEM_TZQCS_NS"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_DQ_X_NON_TGT_WR" altera:parameterValue="off"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_TG_PROGRAM" altera:parameterValue="MEDIUM"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_CS_SLEW_RATE" altera:parameterValue="FASTEST"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_HDL_FORMAT" altera:parameterValue="VERILOG"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_WR_DBI_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRAS_MIN_NS" altera:parameterValue="32.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_DQS_IO_STD_TYPE" altera:parameterValue="DF_POD"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_CK_TX_EQUALIZATION" altera:parameterValue="OFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TZQOPER_CYC" altera:parameterValue="512.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TWR_NS" altera:parameterValue="15.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TXP_NS" altera:parameterValue="5.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_DM_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCKESR_CYC" altera:parameterValue="7.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="HPS_EMIF_RZQ_SHARING" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="ANALOG_PARAM_DERIVATION_PARAM_NAME" altera:parameterValue=""></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_SCRAMBLER_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TXS_NS" altera:parameterValue="560.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_SIDEBAND_ACCESS_MODE" altera:parameterValue="HARD_PATH"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_PAGE_SIZE" altera:parameterValue="1024.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="DIAG_HMC_ADDR_SWAP_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_SPEEDBIN" altera:parameterValue="3200AA"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TZQINIT_CYC" altera:parameterValue="1024.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRRD_DLR_NS" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_GEN_SIM" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_W2W_DIFFCS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_USER_PLL_REFCLK_FREQ_MHZ" altera:parameterValue="100.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCCD_S_NS" altera:parameterValue="4.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_AC_TX_EQUALIZATION" altera:parameterValue="OFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_AC_SLEW_RATE" altera:parameterValue="FASTEST"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_S_AC_OUTPUT_OHM" altera:parameterValue="SERIES_34_OHM_CAL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_PLACEMENT_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_NOM" altera:parameterValue="off"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_DQ_SLEW_RATE" altera:parameterValue="FASTEST"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_ALL_STRB_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_MAINBAND_ACCESS_MODE_AUTOSET_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_USER_PLL_OUTPUT_FREQ_MHZ" altera:parameterValue="400.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_W2R_SAMECS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRAS_MAX_NS" altera:parameterValue="70200.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_RD_DBI_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_R2R_DIFFCS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_REFCLK_ADVANCED_SELECT_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_R2R_SAMECS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_TG_CSR_ACCESS_MODE" altera:parameterValue="JTAG"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_WR" altera:parameterValue="off"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_VREF_DQ_X_VALUE" altera:parameterValue="67.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_S_CS_OUTPUT_OHM" altera:parameterValue="SERIES_34_OHM_CAL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_AC_OUTPUT_IO_STD_TYPE" altera:parameterValue="SSTL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_DQ_X_RON" altera:parameterValue="7"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_VREF_DQ_X_RANGE" altera:parameterValue="2"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCK_CL_CWL_MIN_NS" altera:parameterValue="0.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_AL_CYC" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="ADV_CAL_ENABLE_WEQ" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_T_DQ_INPUT_OHM" altera:parameterValue="RT_50_OHM_CAL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_PARK" altera:parameterValue="4"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TMRD_NS" altera:parameterValue="8.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRRD_S_NS" altera:parameterValue="3.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_GEN_CDC" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TFAW_NS" altera:parameterValue="35.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_CHANNEL_ECC_DQ_WIDTH" altera:parameterValue="8"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_BG_ROTATE_EN" altera:parameterValue="1"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TDQSCK_MAX_MIN_NS" altera:parameterValue="0.16"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_OPERATING_FREQ_MHZ_AUTOSET_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="DIAG_EXTRA_PARAMETERS" altera:parameterValue=""></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_DQ_IO_STD_TYPE" altera:parameterValue="POD"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_W2R_DIFFCS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRTP_NS" altera:parameterValue="7.5"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_PERFORMANCE_PROFILE" altera:parameterValue="SEQ_SIMU"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="DEBUG_PRINT_LEVEL" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_REFCLK_FREQ_MHZ" altera:parameterValue="149.9999"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_DQ_X_TGT_WR" altera:parameterValue="4"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TZQCS_NS" altera:parameterValue="128.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_CL_CYC" altera:parameterValue="19.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCKSRE_NS" altera:parameterValue="8.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_AC_PARITY_LATENCY_MODE" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="CTRL_ECC_AUTOCORRECT_EN" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCKSRX_NS" altera:parameterValue="8.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TWTR_L_NS" altera:parameterValue="6.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCKE_NS" altera:parameterValue="4.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_CK_OUTPUT_IO_STD_TYPE" altera:parameterValue="DF_SSTL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_DQ_TX_EQUALIZATION" altera:parameterValue="OFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRP_NS" altera:parameterValue="13.75"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_CHANNEL_DATA_DQ_WIDTH" altera:parameterValue="32"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_WR_CRC_EN" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_SWIZZLE_MAP" altera:parameterValue="BYTE_SWIZZLE_CH0=0 X X X 1 2 3 ECC;PIN_SWIZZLE_CH0_DQS0=2 0 6 4 7 5 3 1;PIN_SWIZZLE_CH0_DQS1=14 11 12 8 10 9 13 15;PIN_SWIZZLE_CH0_DQS2=16 20 22 18 23 21 19 17;PIN_SWIZZLE_CH0_DQS3=26 30 28 24 25 27 29 31;PIN_SWIZZLE_CH0_ECC=4 6 2 0 1 7 5 3;"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="DEBUG_TOOLS_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TRFC_DLR_NS" altera:parameterValue="0.0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_CS_OUTPUT_IO_STD_TYPE" altera:parameterValue="SSTL"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_REFCLK_IO_STD_TYPE" altera:parameterValue="TRUE_DIFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_T_REFCLK_INPUT_OHM" altera:parameterValue="RT_DIFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EMIF_INST_NAME" altera:parameterValue="emif_0_ddr4comp"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="IS_HPS" altera:parameterValue="true"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_PMON_CH0_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TURNAROUND_R2W_DIFFCS_CYC" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_T_GPIO_INPUT_OHM" altera:parameterValue="RT_OFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_TCK_CL_CWL_MAX_NS" altera:parameterValue="0.833"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_DQ_X_NON_TGT_RD" altera:parameterValue="off"></altera:altera_ecc_parameter>
+      </altera:altera_ecc_module_parameters_mapping>
+    </altera:altera_ecc_parameter_mappings>
+    <ipxact:components>
+      <ipxact:component>
+        <ipxact:vendor>Altera Corporation</ipxact:vendor>
+        <ipxact:library>addressAndMemoryMap</ipxact:library>
+        <ipxact:name>addressAndMemoryMap</ipxact:name>
+        <ipxact:version>1.0</ipxact:version>
+        <ipxact:busInterfaces></ipxact:busInterfaces>
+        <ipxact:addressSpaces></ipxact:addressSpaces>
+        <ipxact:memoryMaps></ipxact:memoryMaps>
+      </ipxact:component>
+    </ipxact:components>
+    <altera:altera_has_warnings>false</altera:altera_has_warnings>
+    <altera:altera_has_errors>false</altera:altera_has_errors>
+  </ipxact:vendorExtensions>
+</ipxact:component>

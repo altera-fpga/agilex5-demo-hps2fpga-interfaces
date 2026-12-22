@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: MIT-0
 #
 
-TAG_NAME="QPDS26.3_REL_BASELINE_PR"
+TAG_NAME="QPDS26.3.1_REL_BASELINE_PR"
 
 # change into the directory of this script
 cd $(dirname ${0})

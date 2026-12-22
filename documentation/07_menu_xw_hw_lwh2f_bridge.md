@@ -1,5 +1,6 @@
 # menu-x, menu-w on hw_lwh2f_bridge
 <!-- SPDX-FileCopyrightText: Copyright (C) 2024 Intel Corporation -->
+<!-- SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation -->
 <!-- SPDX-License-Identifier: MIT-0 -->
 
 Return to [**Index**](01_index.md)

@@ -53,6 +53,7 @@ cp ../../common_pd_subsystems/do_create_uart.tcl do_create_uart.tcl \
 [ "$(basename $(dirname $(pwd)))" == "brd_altera_a5e065a_premium" ] ||
 [ "$(basename $(dirname $(pwd)))" == "brd_altera_a5e065_modular" ] ||
 [ "$(basename $(dirname $(pwd)))" == "brd_terasic_de25nano_revb" ] ||
+[ "$(basename $(dirname $(pwd)))" == "brd_terasic_de25std_revd" ] ||
 [ "$(basename $(dirname $(pwd)))" == "brd_altera_a5e065_premium" ] ||
 [ "$(basename $(dirname $(pwd)))" == "brd_altera_a5e013cs" ] ||
 [ "$(basename $(dirname $(pwd)))" == "brd_altera_a5e013b0_premium_es" ] ||
@@ -66,16 +67,30 @@ cp ../../common_pd_subsystems/do_create_uart.tcl do_create_uart.tcl \
 		|| { echo "ERROR" ; exit 1 ; }
 }
 
+# create a TCL script to add EMIF IP file to project
+cat << EOF > ./set_ip_file.tcl
+package require ::quartus::project
+project_open -revision no_pins_top no_pins_top
+set_global_assignment -name IP_FILE ip/emif_bank3a_hps.ip
+export_assignments
+project_close
+EOF
+
 # build the hardware
 (
 ln -s ../hw_base/custom_ip.ipx . && \
+mkdir ./ip && \
+cp ../hw_base/emif_bank3a_hps.ip ./ip/ && \
 quartus_sh --script=../hw_base/create_quartus_project.tcl && \
+quartus_sh --script=./set_ip_file.tcl && \
 qsys-script --quartus-project=no_pins_top --script=create_pd_sys.tcl && \
 qsys-script --qpf=none --script=../../scripts/update_sysid.tcl --system-file=no_pins_pd_top.qsys && \
 qsys-script --qpf=none --script=../../scripts/sync_sysid.tcl --system-file=no_pins_pd_top.qsys && \
 qsys-generate --quartus-project=no_pins_top no_pins_pd_top.qsys --synthesis=VERILOG --parallel=8 && \
 niosv-shell <<< './niosv_software/niosv_shell.src' && \
 cp ./niosv_software/niosv_app/build/main.hex ./ip/no_pins_pd_top/ocram_8k/intel_onchip_memory_200/synth/ocram_8k_ocram_8k.hex && \
+rm -rf ./ip/emif_bank3a_hps && \
+quartus_ipgenerate --generate_ip_file --ip_file=./ip/emif_bank3a_hps.ip --parallel=8 no_pins_top && \
 quartus_sh --flow compile no_pins_top && \
 echo Build flow completed successfully... || \
 echo Build flow encountered errors...

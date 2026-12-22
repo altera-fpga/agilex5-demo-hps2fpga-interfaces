@@ -1,5 +1,6 @@
 //
 // SPDX-FileCopyrightText: Copyright (C) 2023-2024 Intel Corporation
+// SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
 // SPDX-License-Identifier: MIT-0
 //
 

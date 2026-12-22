@@ -28,6 +28,7 @@ cd $(dirname ${0})
 	echo "    'brd_macnica_sulfur_es_125'"
 	echo "    'brd_macnica_sulfur_es_25'"
 	echo "    'brd_terasic_de25nano_revb'"
+	echo "    'brd_terasic_de25std_revd'"
 	echo ""
 	exit 1
 }

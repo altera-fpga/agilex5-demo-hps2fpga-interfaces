@@ -234,7 +234,7 @@ proc do_create_spi_bridge {} {
 	set_instantiation_interface_parameter_value out_reset synchronousEdges {NONE}
 	add_instantiation_interface_port out_reset out_reset reset 1 STD_LOGIC Output
 	save_instantiation
-	add_component samb ip/spi_bridge/samb.ip spi_slave_to_avalon_mm_master_bridge samb 20.0.0
+	add_component samb ip/spi_bridge/samb.ip spi_slave_to_avalon_mm_master_bridge samb 20.0.1
 	load_component samb
 	set_component_parameter_value SYNC_DEPTH {2}
 	set_component_project_property HIDE_FROM_IP_CATALOG {false}
